@@ -76,14 +76,14 @@ fi
 # One-line prompt.
 #   Left  : path + vi-mode-aware symbol (green on success, red on error)
 #   Right : git branch/status + venv  (RPROMPT)
-# Colors use the Tokyo Night Storm palette to match the terminal theme:
-#   blue #7aa2f7  purple #bb9af7  green #9ece6a  yellow #e0af68
-#   orange #ff9e64  gray #565f89  red #f7768e
+# Colors use the Catppuccin Macchiato palette to match the terminal theme:
+#   blue #8aadf4  purple #c6a0f6  green #a6da95  yellow #eed49f
+#   orange #f5a97f  gray #6e738d  red #ed8796
 setopt prompt_subst
 
 update_venv_prompt() {
   if [[ -n "${VIRTUAL_ENV}" ]]; then
-    VENV_PROMPT_STRING=" %F{#ff9e64}(${VIRTUAL_ENV:t})%f"
+    VENV_PROMPT_STRING=" %F{#f5a97f}(${VIRTUAL_ENV:t})%f"
   else
     VENV_PROMPT_STRING=""
   fi
@@ -116,13 +116,13 @@ if is_installed "git"; then
 
     local symbols=''
     if ! git diff --quiet --cached --exit-code; then
-      symbols+='%F{#9ece6a}+%f'   # staged
+      symbols+='%F{#a6da95}+%f'   # staged
     fi
     if ! git diff --quiet --exit-code || [[ -n $(git ls-files --others --exclude-standard) ]]; then
-      symbols+='%F{#e0af68}*%f'   # unstaged / untracked
+      symbols+='%F{#eed49f}*%f'   # unstaged / untracked
     fi
 
-    GIT_PROMPT_STRING=" %F{#565f89}%f %F{#bb9af7}${branch}%f"
+    GIT_PROMPT_STRING=" %F{#6e738d}%f %F{#c6a0f6}${branch}%f"
     [[ -n "$symbols" ]] && GIT_PROMPT_STRING+=" ${symbols}"
   }
 
@@ -137,7 +137,7 @@ else
   }
 fi
 
-PROMPT='%F{#7aa2f7}%1~%f %(?.%F{#9ece6a}.%F{#f7768e})${PROMPT_SYMBOL}%f '
+PROMPT='%F{#8aadf4}%1~%f %(?.%F{#a6da95}.%F{#ed8796})${PROMPT_SYMBOL}%f '
 RPROMPT='${GIT_PROMPT_STRING}${VENV_PROMPT_STRING}'
 
 # alias

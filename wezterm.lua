@@ -16,14 +16,14 @@ config.font = wezterm.font_with_fallback({
 if wezterm.target_triple == "x86_64-unknown-linux-gnu" then
   config.font_size = 12.0
 else
-  config.font_size = 14.0
+  config.font_size = 16.0
 end
 
 -- window size
 config.initial_cols = 120
 config.initial_rows = 30
 
-config.color_scheme = "tokyonight_storm"
+config.color_scheme = "Catppuccin Macchiato"
 
 config.enable_tab_bar = false
 

@@ -21,7 +21,8 @@ return {
         lazy = true,
       },
       {
-        'folke/tokyonight.nvim',
+        'catppuccin/nvim',
+        name = 'catppuccin',
       },
     },
     cmd = { 'Telescope' },
@@ -76,18 +77,18 @@ return {
 
       local setup_highlights = function()
         -- colors from colorschme
-        local colors = require('tokyonight.colors').setup({ style = 'storm' })
-        local bg = colors.bg
-        local fg = colors.fg
+        local colors = require('catppuccin.palettes').get_palette('macchiato')
+        local bg = colors.base
+        local fg = colors.text
 
         -- set highlight groups
         vim.api.nvim_set_hl(0, 'TelescopeNormal', { bg = bg, fg = fg })
-        vim.api.nvim_set_hl(0, 'TelescopeBorder', { bg = bg, fg = colors.blue5 })
+        vim.api.nvim_set_hl(0, 'TelescopeBorder', { bg = bg, fg = colors.sky })
         vim.api.nvim_set_hl(0, 'TelescopePromptNormal', { bg = bg })
-        vim.api.nvim_set_hl(0, 'TelescopePromptBorder', { bg = bg, fg = colors.blue5 })
-        vim.api.nvim_set_hl(0, 'TelescopePromptTitle', { bg = colors.blue5, fg = colors.bg_dark })
-        vim.api.nvim_set_hl(0, 'TelescopePreviewTitle', { bg = colors.green, fg = colors.bg_dark })
-        vim.api.nvim_set_hl(0, 'TelescopeResultsTitle', { bg = colors.purple, fg = colors.bg_dark })
+        vim.api.nvim_set_hl(0, 'TelescopePromptBorder', { bg = bg, fg = colors.sky })
+        vim.api.nvim_set_hl(0, 'TelescopePromptTitle', { bg = colors.sky, fg = colors.mantle })
+        vim.api.nvim_set_hl(0, 'TelescopePreviewTitle', { bg = colors.green, fg = colors.mantle })
+        vim.api.nvim_set_hl(0, 'TelescopeResultsTitle', { bg = colors.mauve, fg = colors.mantle })
       end
 
       telescope.setup({

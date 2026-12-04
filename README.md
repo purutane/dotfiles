@@ -165,7 +165,7 @@ Auto-formats on save with the following formatters:
 
 ### WezTerm Configuration (`wezterm.lua`)
 - **Font**: UDEV Gothic 35NFLG
-- **Color Scheme**: Tokyo Night Storm theme
+- **Color Scheme**: Catppuccin Macchiato theme
 - **Clean Interface**: Tab bar disabled for minimal look
 - **Padding**: Consistent window padding
 
