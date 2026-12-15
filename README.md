@@ -69,6 +69,12 @@ Neovim starts without these, but plugin installation fails on first launch until
 - **ripgrep**: Fast text search
 - **direnv**: Environment variable management
 - **Terraform**: `terraform_fmt` formatter for `.tf` / `.hcl` files (conform.nvim)
+- **im-select** (macOS): Switches the input source to ASCII when leaving insert mode in Neovim. It lives in a third-party tap, which Homebrew requires you to trust first:
+  ```bash
+  brew tap daipeihust/tap
+  brew trust --formula daipeihust/tap/im-select
+  brew install im-select
+  ```
 
 The zsh configuration prints an installation hint on startup for missing optional tools.
 
@@ -90,6 +96,7 @@ The following directories are automatically added to `PATH` if they exist:
 - **Indent Guides**: indent-blankline.nvim for visual indentation
 - **Schema Completion**: SchemaStore.nvim for JSON/YAML schema support
 - **AI Integration**: Claude Code (`claudecode.nvim`) and GitHub Copilot support
+- **IME Switching**: Switches to the ASCII input source (`com.apple.keylayout.ABC`) on `InsertLeave` via `im-select` (`nvim/lua/core/ime.lua`). Does nothing when `im-select` is not installed. Linux (e.g. `fcitx5-remote`, `ibus engine`) is not supported yet.
 
 #### LSP Servers
 Language servers are automatically installed via Mason on first launch.
